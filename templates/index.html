@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Scoring Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Credit Scoring Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<input type="number" step="any" name="revolving" placeholder="Revolving Utilization" required>
+
+<input type="number" name="age" placeholder="Age" required>
+
+<input type="number" name="late30" placeholder="30-59 Days Late" required>
+
+<input type="number" step="any" name="debt" placeholder="Debt Ratio" required>
+
+<input type="number" step="any" name="income" placeholder="Monthly Income" required>
+
+<input type="number" name="opencredit" placeholder="Open Credit Lines" required>
+
+<input type="number" name="late90" placeholder="90 Days Late" required>
+
+<input type="number" name="realestate" placeholder="Real Estate Loans" required>
+
+<input type="number" name="late60" placeholder="60-89 Days Late" required>
+
+<input type="number" name="dependents" placeholder="Dependents" required>
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction %}
+
+<h2>{{ prediction }}</h2>
+
+<h3>Probability of Default : {{ probability }}%</h3>
+
+{% endif %}
+
+</body>
+</html>
